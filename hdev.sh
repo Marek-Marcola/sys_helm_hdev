@@ -2,7 +2,7 @@
 #
 # Helm chart development tools.
 
-VERSION_BIN="261125"
+VERSION_BIN="261217"
 
 SN="${0##*/}"
 ID="[${SN%.sh}]"
@@ -157,7 +157,7 @@ fi
 # stage: ARCHIVE
 #
 if [ $ARCHIVE -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: ARCHIVE (DIR=$ARCHIVE_DIR)"
 
   if [ ! -d "$ARCHIVE_DIR" ]; then
@@ -186,7 +186,7 @@ fi
 # stage: INSTALL-RSYNC
 #
 if [ $INSTALL_RSYNC -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: INSTALL-RSYNC (EVAL=$EVAL HL=$INSTALL_RSYNC_HL)"
 
   [[ $EVAL -ne 1 ]] && EVAL_OPT="-n" || EVAL_OPT=""
@@ -222,7 +222,7 @@ fi
 # stage: INSTALL-ANPB
 #
 if [ $INSTALL_ANPB -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: INSTALL-ANPB (EVAL=$EVAL HP=$INSTALL_ANPB_HP)"
 
   if [ ! $(type -t anpb) ]; then
@@ -251,7 +251,7 @@ fi
 # stage: INFO
 #
 if [ $QUIET -eq 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: INFO"
 
   echo "cwd        = $(pwd -P)"
@@ -262,7 +262,7 @@ fi
 # stage: CHART-PACKAGE
 #
 if [ $CHART_PACKAGE -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: CHART-PACKAGE"
 
   C=$(cat Chart.yaml 2>/dev/null|col -b|grep name:|awk '{print $2}')
@@ -308,7 +308,7 @@ fi
 # stage: SPOOLER-LIST
 #
 if [ $SLIST -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: SPOOLER-LIST"
 
   if [ ! -d "$SDIR" ]; then
@@ -326,7 +326,7 @@ fi
 # stage: SPOOLER-LOAD
 #
 if [ $SLOAD -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: SPOOLER-LOAD"
 
   if [ ! -f "$SDIR" -a ! -d "$SDIR" ]; then
