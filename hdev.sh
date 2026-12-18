@@ -2,7 +2,7 @@
 #
 # Helm chart development tools.
 
-VERSION_BIN="261217"
+VERSION_BIN="261218"
 
 SN="${0##*/}"
 ID="[${SN%.sh}]"
@@ -117,7 +117,7 @@ done
 #
 # stage: HELP
 #
-if [ $HELP -eq 1 ]; then
+if (( HELP == 1 )); then
   echo "Helm chart development tools."
   echo ""
   echo "$SN -ver                      # version"
@@ -142,10 +142,10 @@ fi
 #
 # stage: VERSION
 #
-if [ $VERSION -eq 1 ]; then
+if (( VERSION == 1 )); then
   echo "${0##*/}  $VERSION_BIN"
-  [[ "$VERSION_ENV" != "" ]] && echo "hdev.env $VERSION_ENV"
-  if [ $(type -t helm) ]; then
+  [[ -n $VERSION_ENV ]] && echo "hdev.env $VERSION_ENV"
+  if [[ $(type -t helm) ]]; then
     set -ex
     helm version
     { set +ex; } 2>/dev/null
@@ -156,7 +156,7 @@ fi
 #
 # stage: ARCHIVE
 #
-if [ $ARCHIVE -eq 1 ]; then
+if (( ARCHIVE == 1 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: ARCHIVE (DIR=$ARCHIVE_DIR)"
 
@@ -185,7 +185,7 @@ fi
 #
 # stage: INSTALL-RSYNC
 #
-if [ $INSTALL_RSYNC -eq 1 ]; then
+if (( INSTALL_RSYNC == 1 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: INSTALL-RSYNC (EVAL=$EVAL HL=$INSTALL_RSYNC_HL)"
 
@@ -221,7 +221,7 @@ fi
 #
 # stage: INSTALL-ANPB
 #
-if [ $INSTALL_ANPB -eq 1 ]; then
+if (( INSTALL_ANPB == 1 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: INSTALL-ANPB (EVAL=$EVAL HP=$INSTALL_ANPB_HP)"
 
@@ -242,7 +242,7 @@ fi
 #
 # stage: STAGE-LIST
 #
-if [ $STAGE_LIST -eq 1 ]; then
+if (( STAGE_LIST == 1 )); then
   cat $COMM | grep '^#' | grep 'stage:'
   exit 0
 fi
@@ -250,7 +250,7 @@ fi
 #
 # stage: INFO
 #
-if [ $QUIET -eq 0 ]; then
+if (( QUIET == 0 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: INFO"
 
@@ -261,7 +261,7 @@ fi
 #
 # stage: CHART-PACKAGE
 #
-if [ $CHART_PACKAGE -ne 0 ]; then
+if (( CHART_PACKAGE != 0 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: CHART-PACKAGE"
 
@@ -307,7 +307,7 @@ fi
 #
 # stage: SPOOLER-LIST
 #
-if [ $SLIST -ne 0 ]; then
+if (( SLIST != 0 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: SPOOLER-LIST"
 
@@ -325,7 +325,7 @@ fi
 #
 # stage: SPOOLER-LOAD
 #
-if [ $SLOAD -ne 0 ]; then
+if (( SLOAD != 0 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: SPOOLER-LOAD"
 
